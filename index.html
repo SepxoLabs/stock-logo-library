@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Ticker Badge Library — Sepxo Labs</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;background:#0e1420;color:#eef2f7}h1{font-size:1.4rem}.grid{display:flex;flex-wrap:wrap;gap:12px}.cell{text-align:center;font-size:12px}img{width:64px;height:64px;display:block}a{color:#7cc4ff}</style></head>
+<body><h1>Stock ticker badges (letter badges, no brand logos)</h1>
+<p>Deterministic color per ticker. Generate your own with <code>badge.js</code> or <code>badge.py</code>.</p>
+<div class="grid" id="g"></div>
+<p><a href="https://wsr-preview.sepxolabs.com/">Wall Street Radar</a> · <a href="https://sepxolabs.com/">Sepxo Labs</a></p>
+<script type="module">
+import { tickerBadgeSvg } from "./badge.js";
+const data = await (await fetch("./tickers.json")).json();
+document.getElementById("g").innerHTML = data.tickers.map(t =>
+ `<div class="cell"><img alt="${t}" src="data:image/svg+xml,${encodeURIComponent(tickerBadgeSvg(t))}">${t}</div>`).join("");
+</script></body></html>
